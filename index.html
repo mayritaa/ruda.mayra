@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invernadero Digital: Ruda | Repositorio Web de Plantas Medicinales</title>
+    <style>
+        :root {
+            --bg-cream: #f5f3ed;
+            --card-bg: #ffffff;
+            --sage-green: #6b8265;
+            --dark-slate: #2c3531;
+            --terracotta: #a66e53;
+            --border-color: #d1cec5;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--dark-slate);
+            line-height: 1.6;
+            background-image: radial-gradient(#d1cec5 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        header.main-nav {
+            background-color: var(--dark-slate);
+            color: #fff;
+            padding: 1.2rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 4px solid var(--sage-green);
+        }
+
+        .brand h1 { font-family: Georgia, serif; font-size: 1.5rem; }
+        .brand span { font-size: 0.85rem; color: #c5d1c2; display: block; }
+
+        .search-bar { display: flex; gap: 0.5rem; width: 100%; max-width: 380px; }
+        .search-bar input {
+            flex: 1; padding: 0.65rem 1rem;
+            border: 1px solid var(--sage-green); border-radius: 4px; font-size: 0.95rem;
+        }
+        .search-bar button {
+            background-color: var(--sage-green); color: white; border: none;
+            padding: 0.65rem 1.2rem; border-radius: 4px; cursor: pointer; font-weight: bold;
+        }
+
+        .container { max-width: 1050px; margin: 1.5rem auto; padding: 0 1rem; }
+
+        .url-bar-mock {
+            background-color: #e8e5dc; border: 1px solid var(--border-color);
+            border-radius: 6px; padding: 0.6rem 1rem; font-family: monospace;
+            font-size: 0.85rem; margin-bottom: 1.5rem; color: #444; word-break: break-all;
+        }
+        .badge-id {
+            background-color: var(--terracotta); color: white;
+            padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-right: 6px;
+        }
+
+        .ficha-tecnica {
+            background-color: var(--card-bg); border: 2px solid var(--sage-green);
+            border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            margin-bottom: 2rem;
+        }
+
+        .ficha-header {
+            border-bottom: 2px solid var(--bg-cream); padding-bottom: 1rem; margin-bottom: 1.5rem;
+            display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;
+        }
+        .ficha-header h2 { font-family: Georgia, serif; font-size: 2.2rem; }
+        .nombre-cientifico { font-style: italic; font-size: 1.25rem; color: var(--sage-green); font-family: Georgia, serif; }
+
+        .ficha-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem; align-items: start; }
+
+        .foto-container {
+            border: 1px solid var(--border-color); border-radius: 8px;
+            overflow: hidden; background: linear-gradient(180deg, #e7efe5 0%, #f5f2eb 100%);
+        }
+        .foto-container svg {
+            width: 100%; height: 300px; display: block;
+        }
+        .foto-meta {
+            padding: 0.7rem; font-size: 0.8rem; color: #555;
+            background-color: #f9f8f4; border-top: 1px solid var(--border-color);
+        }
+
+        .taxonomia-table {
+            width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.88rem;
+        }
+        .taxonomia-table td {
+            padding: 6px 8px; border-bottom: 1px solid #eee; vertical-align: top;
+        }
+        .taxonomia-table td:first-child { font-weight: bold; color: var(--dark-slate); width: 38%; }
+
+        .info-bloques { display: flex; flex-direction: column; gap: 1.2rem; }
+        .sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        .data-card { border: 1px solid var(--sage-green); border-radius: 6px; overflow: hidden; }
+        .data-card-header { background-color: var(--sage-green); color: white; padding: 0.55rem 1rem; font-weight: bold; }
+        .data-card-body { padding: 1rem; font-size: 0.9rem; background-color: #fcfbf9; }
+        .data-card-body ul { margin-left: 1.1rem; }
+        .data-card-body li { margin-bottom: 0.45rem; }
+
+        .precaucion-box {
+            padding: 0.9rem; background-color: #fdf2ee;
+            border-left: 4px solid var(--terracotta); border-radius: 4px; font-size: 0.88rem;
+        }
+        .precaucion-box ul { margin-left: 1.1rem; margin-top: 0.4rem; }
+        .precaucion-box li { margin-bottom: 0.35rem; }
+
+        .section-header {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: Georgia, serif; font-size: 1.4rem;
+            border-left: 5px solid var(--terracotta); padding-left: 0.8rem;
+        }
+        .resultado-texto { font-size: 0.9rem; color: #555; font-weight: bold; }
+
+        .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 2.5rem; }
+        .uso-card {
+            background: var(--card-bg); border: 1px solid var(--sage-green);
+            border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
+        }
+        .uso-card-header {
+            background-color: var(--sage-green); color: white;
+            padding: 0.6rem 1rem; font-weight: bold; font-size: 0.98rem;
+        }
+        .uso-card-body { padding: 1rem; font-size: 0.9rem; flex: 1; }
+        .uso-card-body p { margin-bottom: 0.5rem; }
+        .tag-cat {
+            display: inline-block; background: #eef2ec; color: var(--dark-slate);
+            padding: 2px 8px; border-radius: 12px; font-size: 0.76rem; font-weight: bold;
+            border: 1px solid var(--border-color); margin-top: 0.3rem;
+        }
+
+        footer { background-color: var(--dark-slate); color: #d1cec5; text-align: center; padding: 1.2rem; font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .ficha-grid, .sub-grid, .grid-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-nav">
+        <div class="brand">
+            <h1>Invernadero Digital: Ruda</h1>
+            <span>Repositorio Web de Plantas Medicinales • Sistemas de Información</span>
+        </div>
+        <form class="search-bar" id="searchForm">
+            <input type="text" id="searchInput" placeholder="Buscar: digestivo, riego, plagas, cultivo...">
+            <button type="submit">Buscar</button>
+        </form>
+    </header>
+
+    <main class="container">
+        <div class="url-bar-mock">
+            <span class="badge-id">GET</span>
+            <span>https://invernadero.digital?<strong>id_planta=1</strong> | SELECT * FROM Plantas JOIN Usos_Medicos WHERE Nombre_Comun = 'Ruda'</span>
+        </div>
+
+        <article class="ficha-tecnica">
+            <div class="ficha-header">
+                <div>
+                    <h2>Ruda</h2>
+                    <span class="nombre-cientifico">Ruta graveolens</span>
+                </div>
+                <div><strong>Familia:</strong> Rutaceae &nbsp;|&nbsp; <strong>ID_Planta:</strong> #01</div>
+            </div>
+
+            <div class="ficha-grid">
+                <div>
+                    <div class="foto-container">
+                        <svg viewBox="0 0 360 320" xmlns="http://w3.org">
+                            <defs>
+                                <linearGradient id="macetaGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#8c4e32"/>
+                                    <stop offset="50%" stop-color="#b56a47"/>
+                                    <stop offset="100%" stop-color="#7a4128"/>
+                                </linearGradient>
+                                <radialGradient id="sombra" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="rgba(0,0,0,0.22)"/>
+                                    <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+                                </radialGradient>
+                            </defs>
+                            <ellipse cx="180" cy="296" rx="85" ry="12" fill="url(#sombra)"/>
+                            <!-- Tallos -->
+                            <path d="M180 215 Q176 155 178 75" stroke="#536b47" stroke-width="5" fill="none" stroke-linecap="round"/>
+                            <path d="M180 215 Q150 165 128 110" stroke="#5c784e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M180 215 Q210 160 232 105" stroke="#5c784e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M178 165 Q140 145 108 135" stroke="#648255" stroke-width="3" fill="none"/>
+                            <path d="M180 155 Q220 135 252 125" stroke="#648255" stroke-width="3" fill="none"/>
+                            <!-- Follaje pinnado verde azulado -->
+                            <g fill="#6d9474">
+                                <ellipse cx="145" cy="185" rx="16" ry="8" transform="rotate(-20 145 185)"/>
+                                <ellipse cx="215" cy="180" rx="16" ry="8" transform="rotate(20 215 180)"/>
+                                <ellipse cx="122" cy="155" rx="15" ry="7" transform="rotate(-30 122 155)"/>
+                                <ellipse cx="238" cy="150" rx="15" ry="7" transform="rotate(30 238 150)"/>
+                                <ellipse cx="110" cy="130" rx="14" ry="7" transform="rotate(-15 110 130)"/>
